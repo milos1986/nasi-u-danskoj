@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Naši u Danskoj – et uformelt fællesskab for mennesker fra det tidligere Jugoslavien i Danmark.">
+  <meta name="description" content="Naši u Danskoj – et diaspora-fællesskab i Danmark med fokus på fællesskab, respekt og sociale aktiviteter.">
   <meta name="theme-color" content="#f7f7f4">
-  <title>Naši u Danskoj | Fællesskab i Danmark</title>
+  <title>Naši u Danskoj | Diasporafællesskab i Danmark</title>
   <style>
     :root {
       --paper: #f7f7f4;
@@ -94,6 +94,11 @@
     .value-number { color: var(--green); font-weight: 800; font-size: .78rem; letter-spacing: .12em; }
     .value-card h3 { margin: 12px 0 7px; font-size: 1.1rem; }
     .value-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .rules-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; counter-reset: rules; }
+    .rule-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 23px 24px; }
+    .rule-card h3 { display: flex; align-items: baseline; gap: 11px; margin: 0 0 8px; font-size: 1.06rem; }
+    .rule-card h3 span { color: var(--green); font-size: .78rem; letter-spacing: .1em; }
+    .rule-card p { margin: 0; color: var(--muted); font-size: .95rem; }
     .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 22px; align-items: start; }
     .contact-note { background: var(--green-dark); color: white; border-radius: var(--radius); padding: 30px; }
     .contact-note p { color: #dce8df; }
@@ -120,7 +125,7 @@
       nav { gap: 12px; }
       nav a { display: none; }
       .hero { margin-bottom: 58px; border-radius: 23px; }
-      .intro-grid, .contact-grid { grid-template-columns: 1fr; }
+      .intro-grid, .contact-grid, .rules-list { grid-template-columns: 1fr; }
       .values { grid-template-columns: 1fr; }
       section { margin-bottom: 62px; }
     }
@@ -138,7 +143,8 @@
     </a>
     <nav aria-label="Hovednavigation">
       <a href="#om-os" data-da="Om os" data-sr="O nama">Om os</a>
-      <a href="#aktiviteter" data-da="Det vi laver" data-sr="Šta radimo">Det vi laver</a>
+      <a href="#aktiviteter" data-da="Værdier" data-sr="Vrednosti">Værdier</a>
+      <a href="#pravila" data-da="Grupperegler" data-sr="Pravila grupe">Grupperegler</a>
       <a href="#kontakt" data-da="Kontakt" data-sr="Kontakt">Kontakt</a>
       <button class="lang" id="languageToggle" type="button" aria-label="Skift sprog">SR / DA</button>
     </nav>
@@ -146,53 +152,92 @@
 
   <main class="wrap">
     <section class="hero" aria-labelledby="hero-title">
-      <p class="eyebrow" data-da="Et åbent fællesskab på tværs af Balkan" data-sr="Otvorena zajednica širom Balkana">Et åbent fællesskab på tværs af Balkan</p>
-      <h1 id="hero-title" data-da="Vi mødes på tværs." data-sr="Povezujemo se.">Vi mødes på tværs.</h1>
-      <p class="hero-copy" data-da="Naši u Danskoj er et uformelt fællesskab for mennesker fra det tidligere Jugoslavien, som bor i Danmark – og for alle, der har lyst til at være med." data-sr="Naši u Danskoj je neformalna zajednica ljudi iz bivše Jugoslavije koji žive u Danskoj – otvorena za sve koji žele da nam se pridruže.">Naši u Danskoj er et uformelt fællesskab for mennesker fra det tidligere Jugoslavien, som bor i Danmark – og for alle, der har lyst til at være med.</p>
+      <p class="eyebrow" data-da="Diasporafællesskab i Danmark" data-sr="Zajednica dijaspore u Danskoj">Diasporafællesskab i Danmark</p>
+      <h1 id="hero-title" data-da="Povezujemo ljude. Gradimo zajednicu." data-sr="Povezujemo ljude. Gradimo zajednicu.">Povezujemo ljude. Gradimo zajednicu.</h1>
+      <p class="hero-copy" data-da="Et langsigtet fællesskab for mennesker i Danmark, der deler grundlæggende værdier og ønsker at lære hinanden at kende, være sammen og bygge et stærkt fællesskab." data-sr="Dugoročna zajednica ljudi u Danskoj koji dele slične osnovne vrednosti i žele da se upoznaju, druže i zajedno grade zajednicu.">Et langsigtet fællesskab for mennesker i Danmark, der deler grundlæggende værdier og ønsker at lære hinanden at kende, være sammen og bygge et stærkt fællesskab.</p>
       <div class="actions">
-        <a class="button button-light" href="#kontakt" data-da="Tag kontakt" data-sr="Javite nam se">Tag kontakt</a>
-        <a class="button button-ghost" href="#om-os" data-da="Læs om fællesskabet" data-sr="Više o zajednici">Læs om fællesskabet</a>
+        <a class="button button-light" href="#kontakt" data-da="Kontakt os" data-sr="Javite nam se">Kontakt os</a>
+        <a class="button button-ghost" href="#pravila" data-da="Læs vores grupperegler" data-sr="Pročitajte pravila grupe">Læs vores grupperegler</a>
       </div>
     </section>
 
     <section id="om-os">
       <div class="section-head">
         <p class="kicker" data-da="Om fællesskabet" data-sr="O zajednici">Om fællesskabet</p>
-        <h2 data-da="Et sted at mødes, lære hinanden at kende og skabe forbindelser." data-sr="Mesto za upoznavanje, druženje i povezivanje.">Et sted at mødes, lære hinanden at kende og skabe forbindelser.</h2>
-        <p class="lead" data-da="Vi er en lille gruppe initiativtagere, der er gået sammen om at skabe flere sociale og kulturelle forbindelser mellem mennesker med tilknytning til det tidligere Jugoslavien." data-sr="Mi smo mala grupa inicijatora koja želi da stvori više društvenih i kulturnih veza među ljudima poreklom iz bivše Jugoslavije.">Vi er en lille gruppe initiativtagere, der er gået sammen om at skabe flere sociale og kulturelle forbindelser mellem mennesker med tilknytning til det tidligere Jugoslavien.</p>
+        <h2 data-da="Fra fælles engagement til et langsigtet fællesskab." data-sr="Od zajedničkog angažmana do dugoročne zajednice.">Fra fælles engagement til et langsigtet fællesskab.</h2>
+        <p class="lead" data-da="Naši u Danskoj er et diaspora-fællesskab, der opstod i forbindelse med støtten til Studentska lista før og under valget i 2026. Vores mål rækker længere end valget: Vi vil forbinde mennesker i Danmark, som deler lignende grundlæggende værdier og ønsker at lære hinanden at kende, være sammen og bygge et fællesskab på lang sigt." data-sr="Zajednica dijaspore nastala povodom podrške Studentskoj listi pre i tokom izbora 2026. godine. Naš cilj je dugoročan: da poveže ljude u Danskoj koji dele slične osnovne vrednosti i žele da se upoznaju, druže i zajedno grade zajednicu.">Naši u Danskoj er et diaspora-fællesskab, der opstod i forbindelse med støtten til Studentska lista før og under valget i 2026. Vores mål rækker længere end valget: Vi vil forbinde mennesker i Danmark, som deler lignende grundlæggende værdier og ønsker at lære hinanden at kende, være sammen og bygge et fællesskab på lang sigt.</p>
       </div>
       <div class="intro-grid">
         <article class="panel">
-          <h3 data-da="Uformelt og inkluderende" data-sr="Neformalno i otvoreno">Uformelt og inkluderende</h3>
-          <p data-da="Fællesskabet er stadig under opbygning. Vi er ikke en formel forening, men et initiativ drevet af mennesker, der gerne vil mødes, dele idéer og skabe nye relationer." data-sr="Zajednica je još u nastajanju. Nismo formalno udruženje, već inicijativa ljudi koji žele da se upoznaju, razmenjuju ideje i stvaraju nova poznanstva.">Fællesskabet er stadig under opbygning. Vi er ikke en formel forening, men et initiativ drevet af mennesker, der gerne vil mødes, dele idéer og skabe nye relationer.</p>
+          <h3 data-da="Et langsigtet fællesskab" data-sr="Dugoročna zajednica">Et langsigtet fællesskab</h3>
+          <p data-da="Initiativet begyndte omkring et fælles engagement, men fællesskabets formål er bredere og langsigtet. Vi ønsker at skabe relationer, der også udvikler sig uden for den politiske sammenhæng, som samlede os i begyndelsen." data-sr="Inicijativa je počela oko zajedničkog angažmana, ali je cilj zajednice širi i dugoročan. Želimo da gradimo odnose koji će se razvijati i izvan političkog konteksta koji nas je u početku povezao.">Initiativet begyndte omkring et fælles engagement, men fællesskabets formål er bredere og langsigtet. Vi ønsker at skabe relationer, der også udvikler sig uden for den politiske sammenhæng, som samlede os i begyndelsen.</p>
         </article>
         <article class="panel panel-tint">
-          <h3 data-da="Plads til forskellighed" data-sr="Prostor za različitosti">Plads til forskellighed</h3>
-          <p data-da="Vi kommer med forskellige baggrunde, erfaringer og perspektiver. Det behøver vi ikke være enige om alt for at kunne mødes om det, vi har til fælles." data-sr="Dolazimo iz različitih sredina i imamo različita iskustva i poglede. Ne moramo se u svemu slagati da bismo se povezali kroz ono što nam je zajedničko.">Vi kommer med forskellige baggrunde, erfaringer og perspektiver. Det behøver vi ikke være enige om alt for at kunne mødes om det, vi har til fælles.</p>
+          <h3 data-da="Møder i København og omegn" data-sr="Okupljanja u Kopenhagenu i okolini">Møder i København og omegn</h3>
+          <p data-da="Vi vil gerne forbinde mennesker på tværs af Danmark. De fysiske arrangementer vil primært finde sted i København og omegn." data-sr="Želimo da povezujemo ljude širom Danske. Fizička okupljanja će se prvenstveno organizovati u Kopenhagenu i okolini.">Vi vil gerne forbinde mennesker på tværs af Danmark. De fysiske arrangementer vil primært finde sted i København og omegn.</p>
         </article>
       </div>
     </section>
 
     <section id="aktiviteter">
       <div class="section-head">
-        <p class="kicker" data-da="Det vi gerne vil skabe" data-sr="Šta želimo da stvaramo">Det vi gerne vil skabe</p>
-        <h2 data-da="Små initiativer. Nye møder. Stærkere forbindelser." data-sr="Male inicijative. Nova poznanstva. Jače veze.">Små initiativer. Nye møder. Stærkere forbindelser.</h2>
+        <p class="kicker" data-da="Vores værdier" data-sr="Naše vrednosti">Vores værdier</p>
+        <h2 data-da="Respekt, fællesskab og plads til forskellighed." data-sr="Poštovanje, zajedništvo i prostor za različitosti.">Respekt, fællesskab og plads til forskellighed.</h2>
+        <p class="lead" data-da="Vi behøver ikke være enige om alt. Det vigtigste er, at vi møder hinanden med respekt, kommunikerer ordentligt og har lyst til at bidrage til et levende fællesskab." data-sr="Ne moramo se slagati oko svega. Važno je da jedni prema drugima imamo poštovanja, da komuniciramo dobronamerno i da želimo da doprinesemo zajednici.">Vi behøver ikke være enige om alt. Det vigtigste er, at vi møder hinanden med respekt, kommunikerer ordentligt og har lyst til at bidrage til et levende fællesskab.</p>
       </div>
       <div class="values">
         <article class="value-card">
           <span class="value-number">01</span>
-          <h3 data-da="Sociale møder" data-sr="Druženja">Sociale møder</h3>
-          <p data-da="Kaffe, fællesspisning og arrangementer, hvor man kan møde nye mennesker." data-sr="Kafa, zajednički obroci i susreti na kojima možemo upoznati nove ljude.">Kaffe, fællesspisning og arrangementer, hvor man kan møde nye mennesker.</p>
+          <h3 data-da="Respekt først" data-sr="Poštovanje na prvom mestu">Respekt først</h3>
+          <p data-da="Vi behandler hinanden ordentligt og tager afstand fra personangreb, nedgørelse og diskrimination." data-sr="Ophodimo se jedni prema drugima s poštovanjem i ne prihvatamo lične napade, omalovažavanje i diskriminaciju.">Vi behandler hinanden ordentligt og tager afstand fra personangreb, nedgørelse og diskrimination.</p>
         </article>
         <article class="value-card">
           <span class="value-number">02</span>
-          <h3 data-da="Kultur og idéer" data-sr="Kultura i ideje">Kultur og idéer</h3>
-          <p data-da="Kulturelle aktiviteter, samtaler og udveksling af idéer og erfaringer." data-sr="Kulturne aktivnosti, razgovori i razmena ideja i iskustava.">Kulturelle aktiviteter, samtaler og udveksling af idéer og erfaringer.</p>
+          <h3 data-da="Åbenhed" data-sr="Otvorenost">Åbenhed</h3>
+          <p data-da="Forskellige holdninger er velkomne. Vi lytter til hinanden og kommunikerer konstruktivt." data-sr="Različita mišljenja su dobrodošla. Slušamo jedni druge i razgovaramo konstruktivno.">Forskellige holdninger er velkomne. Vi lytter til hinanden og kommunikerer konstruktivt.</p>
         </article>
         <article class="value-card">
           <span class="value-number">03</span>
-          <h3 data-da="Fælles initiativer" data-sr="Zajedničke inicijative">Fælles initiativer</h3>
-          <p data-da="Mulighed for at støtte gode initiativer og hjælpe hinanden, når der er behov." data-sr="Mogućnost da podržimo dobre inicijative i pomognemo jedni drugima kada je potrebno.">Mulighed for at støtte gode initiativer og hjælpe hinanden, når der er behov.</p>
+          <h3 data-da="Socialt fællesskab" data-sr="Druženje i zajedništvo">Socialt fællesskab</h3>
+          <p data-da="Vi prioriterer møder, venskaber, kultur, udflugter og aktiviteter, som bringer mennesker sammen." data-sr="Podstičemo druženja, prijateljstva, kulturu, izlete i aktivnosti koje povezuju ljude.">Vi prioriterer møder, venskaber, kultur, udflugter og aktiviteter, som bringer mennesker sammen.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pravila">
+      <div class="section-head">
+        <p class="kicker" data-da="Fælles spilleregler" data-sr="Zajednička pravila">Fælles spilleregler</p>
+        <h2 data-da="Grupperegler" data-sr="Pravila grupe">Grupperegler</h2>
+        <p class="lead" data-da="For at skabe et trygt, respektfuldt og rart fællesskab beder vi alle medlemmer om at følge disse regler." data-sr="Kako bismo stvorili sigurnu, prijatnu i zajednicu zasnovanu na poštovanju, molimo sve članove da se pridržavaju sledećih pravila.">For at skabe et trygt, respektfuldt og rart fællesskab beder vi alle medlemmer om at følge disse regler.</p>
+      </div>
+      <div class="rules-list">
+        <article class="rule-card">
+          <h3><span>01</span><span data-da="Respekt kommer først" data-sr="Poštovanje je na prvom mestu">Respekt kommer først</span></h3>
+          <p data-da="Fornærmelser, nedgørelse, diskrimination og personangreb er ikke tilladt." data-sr="Nisu dozvoljeni vređanje, omalovažavanje, diskriminacija niti bilo kakvi lični napadi.">Fornærmelser, nedgørelse, diskrimination og personangreb er ikke tilladt.</p>
+        </article>
+        <article class="rule-card">
+          <h3><span>02</span><span data-da="Plads til forskellige holdninger" data-sr="Različita mišljenja su dobrodošla">Plads til forskellige holdninger</span></h3>
+          <p data-da="Forskellige meninger er velkomne. Vi behøver ikke være enige om alt, men vi skal kommunikere i god tro, høfligt og med gensidig respekt." data-sr="Različita mišljenja su dobrodošla. Ne moramo se slagati oko svega, ali je važno da komuniciramo dobronamerno, kulturno i uz međusobno uvažavanje.">Forskellige meninger er velkomne. Vi behøver ikke være enige om alt, men vi skal kommunikere i god tro, høfligt og med gensidig respekt.</p>
+        </article>
+        <article class="rule-card">
+          <h3><span>03</span><span data-da="Socialt samvær i fokus" data-sr="Druženje je u fokusu">Socialt samvær i fokus</span></h3>
+          <p data-da="Vi opfordrer til forslag om sammenkomster, udflugter, kulturelle arrangementer, sportsaktiviteter, nye bekendtskaber og andre initiativer, der styrker fællesskabet." data-sr="Podstičemo predloge za okupljanja, izlete, kulturne događaje, sportske aktivnosti, nova poznanstva i druge sadržaje koji doprinose jačanju zajednice.">Vi opfordrer til forslag om sammenkomster, udflugter, kulturelle arrangementer, sportsaktiviteter, nye bekendtskaber og andre initiativer, der styrker fællesskabet.</p>
+        </article>
+        <article class="rule-card">
+          <h3><span>04</span><span data-da="Undgå at oversvømme gruppen" data-sr="Bez zatrpavanja grupe">Undgå at oversvømme gruppen</span></h3>
+          <p data-da="Undgå spam, reklamer, selvpromovering og overdreven deling af politiske nyheder eller indhold, der ikke vedrører fællesskabets aktiviteter. I kanalen Køb-Salg-Bytte-Gives væk kan I tilbyde eller efterspørge hjælp." data-sr="Molimo vas da izbegavate spam, reklame, samopromociju i prekomerno deljenje političkih vesti ili sadržaja koji nisu povezani sa aktivnostima zajednice. U kanalu Kupujem-Prodajem-Razmenjujem-Poklanjam možete ponuditi ili potražiti pomoć.">Undgå spam, reklamer, selvpromovering og overdreven deling af politiske nyheder eller indhold, der ikke vedrører fællesskabets aktiviteter. I kanalen Køb-Salg-Bytte-Gives væk kan I tilbyde eller efterspørge hjælp.</p>
+        </article>
+        <article class="rule-card">
+          <h3><span>05</span><span data-da="Respektér privatlivet" data-sr="Poštujmo privatnost">Respektér privatlivet</span></h3>
+          <p data-da="Del ikke andres beskeder, billeder eller personoplysninger uden for gruppen uden forudgående samtykke fra den person, det drejer sig om." data-sr="Ne delimo tuđe poruke, fotografije ili lične podatke van grupe bez prethodne saglasnosti osobe na koju se odnose.">Del ikke andres beskeder, billeder eller personoplysninger uden for gruppen uden forudgående samtykke fra den person, det drejer sig om.</p>
+        </article>
+        <article class="rule-card">
+          <h3><span>06</span><span data-da="Bevar den gode atmosfære" data-sr="Čuvajmo pozitivnu atmosferu">Bevar den gode atmosfære</span></h3>
+          <p data-da="Uenigheder håndterer vi konstruktivt og respektfuldt. Administratorerne forbeholder sig retten til at gribe ind, når det er nødvendigt." data-sr="Nesuglasice rešavamo konstruktivno i sa poštovanjem. Administratori zadržavaju pravo da intervenišu kada je to potrebno.">Uenigheder håndterer vi konstruktivt og respektfuldt. Administratorerne forbeholder sig retten til at gribe ind, når det er nødvendigt.</p>
+        </article>
+        <article class="rule-card">
+          <h3><span>07</span><span data-da="Nye grupper og initiativer" data-sr="Nove grupe i inicijative">Nye grupper og initiativer</span></h3>
+          <p data-da="Hvis du ønsker at oprette en ny gruppe, som kan være relevant for en bredere kreds af medlemmer, bedes du kontakte administratorerne." data-sr="Ukoliko želite da otvorite novu grupu za koju smatrate da bi mogla biti od interesa širem krugu članova, obratite se administratorima.">Hvis du ønsker at oprette en ny gruppe, som kan være relevant for en bredere kreds af medlemmer, bedes du kontakte administratorerne.</p>
         </article>
       </div>
     </section>
@@ -205,9 +250,9 @@
       </div>
       <div class="contact-grid">
         <aside class="contact-note">
-          <h3 data-da="Alle er velkomne" data-sr="Svi su dobrodošli">Alle er velkomne</h3>
-          <p data-da="Du behøver ikke kende nogen på forhånd. Fortæl os lidt om dig selv, så vender vi tilbage med mere information om fællesskabet." data-sr="Ne morate nikoga unapred poznavati. Recite nam nešto o sebi i javićemo vam se sa više informacija o zajednici.">Du behøver ikke kende nogen på forhånd. Fortæl os lidt om dig selv, så vender vi tilbage med mere information om fællesskabet.</p>
-          <p class="small" style="color:#c8d8ce" data-da="Vi er et uformelt initiativ og ikke en registreret forening." data-sr="Mi smo neformalna inicijativa, a ne registrovano udruženje.">Vi er et uformelt initiativ og ikke en registreret forening.</p>
+          <h3 data-da="Vil du være med?" data-sr="Želite da nam se pridružite?">Vil du være med?</h3>
+          <p data-da="Skriv til os, hvis du vil høre mere om fællesskabet, foreslå en aktivitet eller bidrage med et initiativ." data-sr="Pišite nam ako želite da saznate više o zajednici, predložite aktivnost ili doprinesete nekom inicijativom.">Skriv til os, hvis du vil høre mere om fællesskabet, foreslå en aktivitet eller bidrage med et initiativ.</p>
+          <p class="small" style="color:#c8d8ce" data-da="Fysiske arrangementer finder primært sted i København og omegn." data-sr="Fizička okupljanja se prvenstveno organizuju u Kopenhagenu i okolini.">Fysiske arrangementer finder primært sted i København og omegn.</p>
         </aside>
         <form id="contactForm">
           <label for="name" data-da="Navn" data-sr="Ime">Navn</label>
