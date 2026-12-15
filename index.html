@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Naši u Danskoj – et uformelt fællesskab for mennesker fra det tidligere Jugoslavien i Danmark.">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>Naši u Danskoj | Fællesskab i Danmark</title>
+  <style>
+    :root {
+      --paper: #f7f7f4;
+      --surface: #ffffff;
+      --ink: #202923;
+      --muted: #657168;
+      --line: #e2e7e1;
+      --green: #285b49;
+      --green-dark: #1d4436;
+      --green-soft: #eaf1ec;
+      --sand: #e9e5d9;
+      --radius: 22px;
+      --shadow: 0 18px 55px rgba(28, 48, 37, .08);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 82px; gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .mark {
+      width: 40px; height: 40px; border-radius: 13px;
+      display: grid; place-items: center; color: white; background: var(--green);
+      font-weight: 750; letter-spacing: -.06em;
+    }
+    .brand-name { font-weight: 760; letter-spacing: -.035em; font-size: 1.05rem; }
+    .brand-sub { display: block; color: var(--muted); font-size: .72rem; letter-spacing: .04em; }
+    nav { display: flex; align-items: center; gap: 25px; }
+    nav a { text-decoration: none; font-size: .92rem; color: var(--muted); }
+    nav a:hover, nav a:focus-visible { color: var(--green); }
+    .lang {
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      border-radius: 999px; padding: 8px 13px; font: inherit; font-size: .85rem;
+      cursor: pointer;
+    }
+    .hero {
+      position: relative; overflow: hidden; border-radius: 30px;
+      background: var(--green-dark); color: white; padding: clamp(42px, 7vw, 82px);
+      margin: 12px 0 78px; box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 390px; height: 390px; border-radius: 50%;
+      right: -120px; top: -160px; border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 75px rgba(255,255,255,.025);
+      pointer-events: none;
+    }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: .16em; font-size: .73rem;
+      font-weight: 700; color: #c5d8ca; margin: 0 0 18px;
+    }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.7rem); line-height: .99; letter-spacing: -.065em; max-width: 760px; margin: 0; }
+    .hero-copy { max-width: 620px; color: #e1ebe4; font-size: clamp(1.05rem, 2vw, 1.25rem); margin: 25px 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+      border-radius: 999px; padding: 12px 20px; font-weight: 680; text-decoration: none;
+      border: 1px solid transparent; transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-light { background: white; color: var(--green-dark); }
+    .button-ghost { border-color: rgba(255,255,255,.4); color: white; }
+    section { margin: 0 0 82px; }
+    .section-head { max-width: 690px; margin-bottom: 28px; }
+    .kicker { color: var(--green); font-weight: 750; text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; margin: 0 0 10px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.15rem); line-height: 1.08; letter-spacing: -.05em; margin: 0 0 14px; }
+    .lead { color: var(--muted); font-size: 1.1rem; margin: 0; }
+    .intro-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 22px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 38px); }
+    .panel-tint { background: var(--green-soft); border-color: transparent; }
+    .panel h3 { margin: 0 0 10px; font-size: 1.22rem; letter-spacing: -.025em; }
+    .panel p { color: var(--muted); margin: 0; }
+    .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .value-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+    .value-number { color: var(--green); font-weight: 800; font-size: .78rem; letter-spacing: .12em; }
+    .value-card h3 { margin: 12px 0 7px; font-size: 1.1rem; }
+    .value-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 22px; align-items: start; }
+    .contact-note { background: var(--green-dark); color: white; border-radius: var(--radius); padding: 30px; }
+    .contact-note p { color: #dce8df; }
+    .contact-note h3 { margin-top: 0; font-size: 1.35rem; }
+    form { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px, 4vw, 34px); }
+    label { display: block; font-size: .9rem; font-weight: 650; margin: 0 0 7px; }
+    input, textarea {
+      width: 100%; border: 1px solid #d6ded7; border-radius: 12px; padding: 13px 14px;
+      font: inherit; color: var(--ink); background: #fff; margin-bottom: 18px;
+    }
+    input:focus, textarea:focus { outline: 3px solid rgba(40,91,73,.16); border-color: var(--green); }
+    textarea { min-height: 135px; resize: vertical; }
+    .submit {
+      border: 0; background: var(--green); color: white; border-radius: 999px;
+      padding: 13px 21px; font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .submit:hover { background: var(--green-dark); }
+    .small { color: var(--muted); font-size: .82rem; margin: 12px 0 0; }
+    footer { border-top: 1px solid var(--line); padding: 27px 0 38px; color: var(--muted); font-size: .88rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 760px) {
+      .topbar { min-height: 72px; }
+      nav { gap: 12px; }
+      nav a { display: none; }
+      .hero { margin-bottom: 58px; border-radius: 23px; }
+      .intro-grid, .contact-grid { grid-template-columns: 1fr; }
+      .values { grid-template-columns: 1fr; }
+      section { margin-bottom: 62px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="Naši u Danskoj – forsiden">
+      <span class="mark" aria-hidden="true">N</span>
+      <span><span class="brand-name">Naši u Danskoj</span><span class="brand-sub" data-da="Fællesskab i Danmark" data-sr="Zajednica u Danskoj">Fællesskab i Danmark</span></span>
+    </a>
+    <nav aria-label="Hovednavigation">
+      <a href="#om-os" data-da="Om os" data-sr="O nama">Om os</a>
+      <a href="#aktiviteter" data-da="Det vi laver" data-sr="Šta radimo">Det vi laver</a>
+      <a href="#kontakt" data-da="Kontakt" data-sr="Kontakt">Kontakt</a>
+      <button class="lang" id="languageToggle" type="button" aria-label="Skift sprog">SR / DA</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow" data-da="Et åbent fællesskab på tværs af Balkan" data-sr="Otvorena zajednica širom Balkana">Et åbent fællesskab på tværs af Balkan</p>
+      <h1 id="hero-title" data-da="Vi mødes på tværs." data-sr="Povezujemo se.">Vi mødes på tværs.</h1>
+      <p class="hero-copy" data-da="Naši u Danskoj er et uformelt fællesskab for mennesker fra det tidligere Jugoslavien, som bor i Danmark – og for alle, der har lyst til at være med." data-sr="Naši u Danskoj je neformalna zajednica ljudi iz bivše Jugoslavije koji žive u Danskoj – otvorena za sve koji žele da nam se pridruže.">Naši u Danskoj er et uformelt fællesskab for mennesker fra det tidligere Jugoslavien, som bor i Danmark – og for alle, der har lyst til at være med.</p>
+      <div class="actions">
+        <a class="button button-light" href="#kontakt" data-da="Tag kontakt" data-sr="Javite nam se">Tag kontakt</a>
+        <a class="button button-ghost" href="#om-os" data-da="Læs om fællesskabet" data-sr="Više o zajednici">Læs om fællesskabet</a>
+      </div>
+    </section>
+
+    <section id="om-os">
+      <div class="section-head">
+        <p class="kicker" data-da="Om fællesskabet" data-sr="O zajednici">Om fællesskabet</p>
+        <h2 data-da="Et sted at mødes, lære hinanden at kende og skabe forbindelser." data-sr="Mesto za upoznavanje, druženje i povezivanje.">Et sted at mødes, lære hinanden at kende og skabe forbindelser.</h2>
+        <p class="lead" data-da="Vi er en lille gruppe initiativtagere, der er gået sammen om at skabe flere sociale og kulturelle forbindelser mellem mennesker med tilknytning til det tidligere Jugoslavien." data-sr="Mi smo mala grupa inicijatora koja želi da stvori više društvenih i kulturnih veza među ljudima poreklom iz bivše Jugoslavije.">Vi er en lille gruppe initiativtagere, der er gået sammen om at skabe flere sociale og kulturelle forbindelser mellem mennesker med tilknytning til det tidligere Jugoslavien.</p>
+      </div>
+      <div class="intro-grid">
+        <article class="panel">
+          <h3 data-da="Uformelt og inkluderende" data-sr="Neformalno i otvoreno">Uformelt og inkluderende</h3>
+          <p data-da="Fællesskabet er stadig under opbygning. Vi er ikke en formel forening, men et initiativ drevet af mennesker, der gerne vil mødes, dele idéer og skabe nye relationer." data-sr="Zajednica je još u nastajanju. Nismo formalno udruženje, već inicijativa ljudi koji žele da se upoznaju, razmenjuju ideje i stvaraju nova poznanstva.">Fællesskabet er stadig under opbygning. Vi er ikke en formel forening, men et initiativ drevet af mennesker, der gerne vil mødes, dele idéer og skabe nye relationer.</p>
+        </article>
+        <article class="panel panel-tint">
+          <h3 data-da="Plads til forskellighed" data-sr="Prostor za različitosti">Plads til forskellighed</h3>
+          <p data-da="Vi kommer med forskellige baggrunde, erfaringer og perspektiver. Det behøver vi ikke være enige om alt for at kunne mødes om det, vi har til fælles." data-sr="Dolazimo iz različitih sredina i imamo različita iskustva i poglede. Ne moramo se u svemu slagati da bismo se povezali kroz ono što nam je zajedničko.">Vi kommer med forskellige baggrunde, erfaringer og perspektiver. Det behøver vi ikke være enige om alt for at kunne mødes om det, vi har til fælles.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="aktiviteter">
+      <div class="section-head">
+        <p class="kicker" data-da="Det vi gerne vil skabe" data-sr="Šta želimo da stvaramo">Det vi gerne vil skabe</p>
+        <h2 data-da="Små initiativer. Nye møder. Stærkere forbindelser." data-sr="Male inicijative. Nova poznanstva. Jače veze.">Små initiativer. Nye møder. Stærkere forbindelser.</h2>
+      </div>
+      <div class="values">
+        <article class="value-card">
+          <span class="value-number">01</span>
+          <h3 data-da="Sociale møder" data-sr="Druženja">Sociale møder</h3>
+          <p data-da="Kaffe, fællesspisning og arrangementer, hvor man kan møde nye mennesker." data-sr="Kafa, zajednički obroci i susreti na kojima možemo upoznati nove ljude.">Kaffe, fællesspisning og arrangementer, hvor man kan møde nye mennesker.</p>
+        </article>
+        <article class="value-card">
+          <span class="value-number">02</span>
+          <h3 data-da="Kultur og idéer" data-sr="Kultura i ideje">Kultur og idéer</h3>
+          <p data-da="Kulturelle aktiviteter, samtaler og udveksling af idéer og erfaringer." data-sr="Kulturne aktivnosti, razgovori i razmena ideja i iskustava.">Kulturelle aktiviteter, samtaler og udveksling af idéer og erfaringer.</p>
+        </article>
+        <article class="value-card">
+          <span class="value-number">03</span>
+          <h3 data-da="Fælles initiativer" data-sr="Zajedničke inicijative">Fælles initiativer</h3>
+          <p data-da="Mulighed for at støtte gode initiativer og hjælpe hinanden, når der er behov." data-sr="Mogućnost da podržimo dobre inicijative i pomognemo jedni drugima kada je potrebno.">Mulighed for at støtte gode initiativer og hjælpe hinanden, når der er behov.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="section-head">
+        <p class="kicker" data-da="Kom i kontakt" data-sr="Kontaktirajte nas">Kom i kontakt</p>
+        <h2 data-da="Har du lyst til at være med?" data-sr="Želite da nam se pridružite?">Har du lyst til at være med?</h2>
+        <p class="lead" data-da="Skriv til os, hvis du vil høre mere, foreslå en aktivitet eller være med til at forme fællesskabet." data-sr="Pišite nam ako želite da saznate više, predložite aktivnost ili učestvujete u stvaranju zajednice.">Skriv til os, hvis du vil høre mere, foreslå en aktivitet eller være med til at forme fællesskabet.</p>
+      </div>
+      <div class="contact-grid">
+        <aside class="contact-note">
+          <h3 data-da="Alle er velkomne" data-sr="Svi su dobrodošli">Alle er velkomne</h3>
+          <p data-da="Du behøver ikke kende nogen på forhånd. Fortæl os lidt om dig selv, så vender vi tilbage med mere information om fællesskabet." data-sr="Ne morate nikoga unapred poznavati. Recite nam nešto o sebi i javićemo vam se sa više informacija o zajednici.">Du behøver ikke kende nogen på forhånd. Fortæl os lidt om dig selv, så vender vi tilbage med mere information om fællesskabet.</p>
+          <p class="small" style="color:#c8d8ce" data-da="Vi er et uformelt initiativ og ikke en registreret forening." data-sr="Mi smo neformalna inicijativa, a ne registrovano udruženje.">Vi er et uformelt initiativ og ikke en registreret forening.</p>
+        </aside>
+        <form id="contactForm">
+          <label for="name" data-da="Navn" data-sr="Ime">Navn</label>
+          <input id="name" name="name" autocomplete="name" required>
+          <label for="email" data-da="E-mail" data-sr="E-mail">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <label for="message" data-da="Besked" data-sr="Poruka">Besked</label>
+          <textarea id="message" name="message" required data-placeholder-da="Skriv gerne, hvorfor du er interesseret i fællesskabet..." data-placeholder-sr="Napišite nam zašto ste zainteresovani za zajednicu... " placeholder="Skriv gerne, hvorfor du er interesseret i fællesskabet..."></textarea>
+          <button class="submit" type="submit" data-da="Send besked" data-sr="Pošaljite poruku">Send besked</button>
+          <p class="small" id="formNote" data-da="Når du sender, åbnes dit e-mailprogram med beskeden klar til afsendelse. Intet sendes automatisk fra hjemmesiden." data-sr="Klikom na slanje otvoriće se vaš e-mail program sa pripremljenom porukom. Poruka se ne šalje automatski sa sajta.">Når du sender, åbnes dit e-mailprogram med beskeden klar til afsendelse. Intet sendes automatisk fra hjemmesiden.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span><strong>Naši u Danskoj</strong> · <span data-da="Et uformelt fællesskab i Danmark" data-sr="Neformalna zajednica u Danskoj">Et uformelt fællesskab i Danmark</span></span>
+      <span>© <span id="year"></span> Naši u Danskoj</span>
+    </div>
+  </footer>
+
+  <script>
+    // VIGTIGT: Indsæt en kontakt-e-mail her, før siden offentliggøres.
+    const CONTACT_EMAIL = "nasiudanskoj@gmail.com";
+
+    let currentLanguage = "da";
+    const toggle = document.getElementById("languageToggle");
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-da][data-sr]").forEach((element) => {
+        element.textContent = element.dataset[language];
+      });
+      const message = document.getElementById("message");
+      message.placeholder = message.dataset["placeholder" + (language === "da" ? "Da" : "Sr")];
+      toggle.textContent = language === "da" ? "SR / DA" : "DA / SR";
+      toggle.setAttribute("aria-label", language === "da" ? "Prebaci na srpski" : "Skift til dansk");
+    }
+
+    toggle.addEventListener("click", () => setLanguage(currentLanguage === "da" ? "sr" : "da"));
+
+    document.getElementById("contactForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (CONTACT_EMAIL === "INDSAET_JERES_EMAIL_HER" || !CONTACT_EMAIL.includes("@")) {
+        alert(currentLanguage === "da"
+          ? "Kontaktformularen er ikke sat op endnu. Kontaktoplysningerne skal først indsættes i index.html."
+          : "Kontakt formular još nije podešen. Potrebno je prvo uneti e-mail adresu u index.html.");
+        return;
+      }
+      const form = new FormData(event.currentTarget);
+      const subject = currentLanguage === "da"
+        ? "Henvendelse til Naši u Danskoj"
+        : "Poruka za Naši u Danskoj";
+      const body = `Navn / Ime: ${form.get("name")}\nE-mail: ${form.get("email")}\n\n${form.get("message")}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
